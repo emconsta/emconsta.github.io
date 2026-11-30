@@ -66,7 +66,7 @@ No current appointments in this category.
 ### Postdoctoral researchers
 
 <ul class="group-list">
-  <li><strong><a href="https://www.linkedin.com/in/pychuang/">Pi-Yueh Chuang</a></strong><span class="group-years">2024–2026</span><span class="group-focus">HPC, machine learning, statistical methods</span></li>
+  <li><strong><a href="https://www.linkedin.com/in/pychuang/">Pi-Yueh Chuang</a></strong><span class="group-years">2024–2026</span><span class="group-focus">HPC, machine learning, statistical methods. Now at PSI.inc.</span></li>
   <li><strong><a href="https://www.linkedin.com/in/piyush-garg-33a59463/">Piyush Garg</a></strong><span class="group-years">2022–2023</span><span class="group-focus">Machine learning, climate models; now at Point72</span></li>
   <li><strong><a href="https://shinhookang.github.io/">Shinhoo Kang</a></strong><span class="group-years">2019–2023</span><span class="group-focus">PDEs, CFD, multidomain simulation, machine learning. Now at <a href="https://software.korea.ac.kr/">Korea University Sejong Campus</a>.</span></li>
   <li><strong><a href="https://personal.math.vt.edu/jrudi/">Johann Rudi</a></strong><span class="group-years">2020–2022</span><span class="group-focus">PDEs, inverse problems. Now at Virginia Tech.</span></li>
