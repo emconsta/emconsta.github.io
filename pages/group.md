@@ -10,9 +10,9 @@ My group works at the intersection of scientific computing, applied mathematics,
 
 <div class="group-overview">
   <div class="group-overview__stats">
-    <span class="pill">3 current postdocs</span>
+    <span class="pill">2 current postdocs</span>
     <span class="pill">5 research scientist alumni</span>
-    <span class="pill">12 postdoctoral alumni</span>
+    <span class="pill">13 postdoctoral alumni</span>
     <span class="pill">11 practicum students</span>
   </div>
   <p class="group-overview__links">
@@ -39,12 +39,6 @@ My group works at the intersection of scientific computing, applied mathematics,
   </article>
 
   <article class="card group-card">
-    <h3 class="card__title"><a href="https://www.anl.gov/profile/piyueh-chuang">Pi-Yueh Chuang</a></h3>
-    <p class="card__meta">2024–present</p>
-    <p class="card__desc">HPC, machine learning, statistical methods</p>
-  </article>
-
-  <article class="card group-card">
     <h3 class="card__title"><a href="https://www.anl.gov/profile/arkaprabha-ganguli">Arkaprabha Ganguli</a></h3>
     <p class="card__meta">2023–present</p>
     <p class="card__desc">Machine learning, statistical methods</p>
@@ -64,7 +58,7 @@ No current appointments in this category.
 <ul class="group-list">
   <li><strong><a href="https://caidao22.github.io/">Hong Zhang</a></strong><span class="group-years">2016–2018, 2021–2026</span><span class="group-focus">Sensitivity analysis, adjoints, PETSc</span></li>
   <li><strong><a href="http://www.mcs.anl.gov/~attia/">Ahmed Attia</a></strong><span class="group-years">2019–2025</span><span class="group-focus">Optimal experimental design, data assimilation</span></li>
-  <li><strong><a href="https://www.anl.gov/profile/shinhoo-kang-0">Shinhoo Kang</a></strong><span class="group-years">2023–2024</span><span class="group-focus">PDEs, CFD, multidomain simulation, machine learning</span></li>
+  <li><strong><a href="https://shinhookang.github.io/">Shinhoo Kang</a></strong><span class="group-years">2023–2024</span><span class="group-focus">PDEs, CFD, multidomain simulation, machine learning. Now at <a href="https://software.korea.ac.kr/">Korea University Sejong Campus</a>.</span></li>
   <li><strong><a href="http://www.mcs.anl.gov/~jbessac">Julie Bessac</a></strong><span class="group-years">2017–2021</span><span class="group-focus">Data analysis, statistics</span></li>
   <li><strong><a href="https://www.mcs.anl.gov/~oanam/">Oana Marin</a></strong><span class="group-years">2016–2018</span><span class="group-focus">CFD, spectral elements; co-supervised with Barry Smith</span></li>
 </ul>
@@ -72,8 +66,9 @@ No current appointments in this category.
 ### Postdoctoral researchers
 
 <ul class="group-list">
-  <li><strong><a href="https://pgarg7.web.illinois.edu/wp/">Piyush Garg</a></strong><span class="group-years">2022–2023</span><span class="group-focus">Machine learning, climate models; now at NVIDIA</span></li>
-  <li><strong><a href="https://www.anl.gov/profile/shinhoo-kang-0">Shinhoo Kang</a></strong><span class="group-years">2019–2023</span><span class="group-focus">PDEs, CFD, multidomain simulation, machine learning</span></li>
+  <li><strong><a href="https://www.linkedin.com/in/pychuang/">Pi-Yueh Chuang</a></strong><span class="group-years">2024–2026</span><span class="group-focus">HPC, machine learning, statistical methods</span></li>
+  <li><strong><a href="https://www.linkedin.com/in/piyush-garg-33a59463/">Piyush Garg</a></strong><span class="group-years">2022–2023</span><span class="group-focus">Machine learning, climate models; now at Point72</span></li>
+  <li><strong><a href="https://shinhookang.github.io/">Shinhoo Kang</a></strong><span class="group-years">2019–2023</span><span class="group-focus">PDEs, CFD, multidomain simulation, machine learning. Now at <a href="https://software.korea.ac.kr/">Korea University Sejong Campus</a>.</span></li>
   <li><strong><a href="https://personal.math.vt.edu/jrudi/">Johann Rudi</a></strong><span class="group-years">2020–2022</span><span class="group-focus">PDEs, inverse problems</span></li>
   <li><strong><a href="http://www.mcs.anl.gov/~attia/">Ahmed Attia</a></strong><span class="group-years">2017–2019</span><span class="group-focus">Data assimilation</span></li>
   <li><strong><a href="http://www.mcs.anl.gov/person/vishwas-rao">Vishwas Rao</a></strong><span class="group-years">2017–2018</span><span class="group-focus">Data assimilation</span></li>
