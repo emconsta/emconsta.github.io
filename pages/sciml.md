@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Scientific machine learning
-description: Scientific machine learning (SciML)
+title: AI and scientific machine learning
+description: Artificial intelligence (AI) and scientific machine learning (SciML) for modeling, simulation, and inference.
 ---
 
-# Scientific machine learning
+# AI and scientific machine learning {#scientific-machine-learning}
 
-Scientific machine learning (SciML) aims to combine the structure and guarantees of physics-based models with the flexibility of modern machine learning. My interests include differentiable simulation, surrogate and reduced-order modeling, and learning-enhanced numerical methods for inference and uncertainty quantification.
+My research in artificial intelligence (AI) and scientific machine learning (SciML) connects learning theory with the design of numerical solvers. I use differentiable simulation to train surrogate and reduced-order models that incorporate physical structure, and I study how those models can support inference and uncertainty quantification.
 
 ## Featured projects
 
@@ -24,12 +24,14 @@ Scientific machine learning (SciML) aims to combine the structure and guarantees
 
 ## Selected journal publications
 
-{% include publications.html type="journal" tag="sciml" %}
+{% include publications.html type="journal" tags="sciml,ai" %}
 
 ## Proceedings / presentations
 
-{% include publications.html type="proceedings" tag="sciml" %}
+The AAAI-27 paper identifies compositional functions for which the sample requirements of neural tangent kernel regression grow exponentially with depth while those of the corresponding neural network class grow polynomially. The AIAA SciTech 2027 paper uses a language model to propose solver settings and flow diagnostics to evaluate them, reducing phase drift in simulations of periodic wakes.
+
+{% include publications.html type="proceedings" tags="sciml,ai" %}
 
 ## Technical reports
 
-{% include publications.html type="report" tag="sciml" %}
+{% include publications.html type="report" tags="sciml,ai" %}

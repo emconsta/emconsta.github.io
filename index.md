@@ -19,7 +19,7 @@ description: Homepage of Emil Constantinescu
   </div>
   <div class="home-hero__meta">
     <h1 class="home-hero__name">Emil Constantinescu</h1>
-    <p class="home-hero__value">Scalable scientific machine learning and scientific computing for simulation, inference, and uncertainty-aware decision support.</p>
+    <p class="home-hero__value">AI, scientific machine learning, and scalable computing for simulation, inference, and decision-making under uncertainty.</p>
     <ul class="home-hero__affiliations">
       <li>
         Senior Computational Mathematician, <a href="https://www.anl.gov/mcs">Mathematics and Computer Science Division (MCS)</a>, Argonne National Laboratory
@@ -58,13 +58,13 @@ description: Homepage of Emil Constantinescu
 
   <p class="home-section-intro">Core research themes and representative directions.</p>
 
-  <p>My research focuses on scientific machine learning (SciML) for modeling and inference in complex dynamical systems. I develop scalable methods for uncertainty quantification and data assimilation, robust time integration schemes for stiff and multiscale dynamics, and adaptive mesh refinement techniques for PDE simulation.</p>
+  <p>My research brings artificial intelligence (AI) and scientific machine learning (SciML) to modeling and inference in complex dynamical systems. I develop scalable methods for uncertainty quantification and data assimilation, robust time integration schemes for stiff and multiscale dynamics, and adaptive mesh refinement techniques for PDE simulation.</p>
 
   <div class="cards cards--research cards--compact">
     <a class="card" href="{{ '/pages/sciml' | relative_url }}">
-      <h3 class="card__title">Scientific machine learning</h3>
-      <p class="card__tag">Focus: SciML</p>
-      <p class="card__desc">Hybrid physics/ML methods for modeling, inference, and uncertainty quantification.</p>
+      <h3 class="card__title">AI and scientific machine learning</h3>
+      <p class="card__tag">Focus: AI &amp; SciML</p>
+      <p class="card__desc">Learning theory, hybrid physics/ML models, and AI-assisted solvers.</p>
       <p class="card__meta">Selected papers and background →</p>
     </a>
     <a class="card" href="{{ '/pages/data-assimilation' | relative_url }}">
@@ -113,13 +113,13 @@ description: Homepage of Emil Constantinescu
       <p class="card__meta">Open project page →</p>
     </a>
     <a class="card project-card" href="{{ '/pages/project-hybrid-ml-pde' | relative_url }}">
-      <p class="card__tag">Scientific machine learning</p>
+      <p class="card__tag">AI &amp; SciML</p>
       <h3 class="card__title">Hybrid ML-PDE for accelerated simulation</h3>
       <p class="card__desc">Learned weak-form and source-term corrections for finite element and DG solvers, designed for long-horizon accuracy at reduced computational cost.</p>
       <p class="card__meta">Open project page →</p>
     </a>
     <a class="card project-card" href="{{ '/pages/project-disentangling' | relative_url }}">
-      <p class="card__tag">Scientific machine learning</p>
+      <p class="card__tag">AI &amp; SciML</p>
       <h3 class="card__title">Disentangled latent spaces for scientific modeling</h3>
       <p class="card__desc">Auxiliary-guided latent representations for interpretable generative modeling, dark-matter structure analysis, and deep priors for inverse problems.</p>
       <p class="card__meta">Open project page →</p>

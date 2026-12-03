@@ -8,7 +8,7 @@ description: Research
 
 My background is in **scientific computing**, **applied mathematics**, **uncertainty quantification**, and **data assimilation**, with a focus on algorithms for modeling and simulation of multiscale, real-world processes. Accurate numerical simulations require (1) robust numerical algorithms and (2) knowledge of the true modeled system (initial conditions, uncertain parameters, and model error).
 
-My current research interests are in scientific computing and scientific machine learning (SciML). I am also actively developing AI-based agentic workflows.
+My current research spans scientific computing, artificial intelligence (AI), and scientific machine learning (SciML). I develop workflows in which AI agents use simulation diagnostics to guide numerical solvers.
 
 See the [Group page]({{ '/pages/group' | relative_url }}) for my current and former group members.
 
@@ -16,8 +16,8 @@ See the [Group page]({{ '/pages/group' | relative_url }}) for my current and for
 
 <div class="cards">
   <a class="card" href="{{ '/pages/sciml' | relative_url }}">
-    <h3 class="card__title">Scientific machine learning</h3>
-    <p class="card__desc">Hybrid physics/ML methods for modeling, inference, and uncertainty quantification.</p>
+    <h3 class="card__title">AI and scientific machine learning</h3>
+    <p class="card__desc">Learning theory, hybrid physics/ML models, and AI-assisted solvers.</p>
     <p class="card__meta">Selected papers and background →</p>
   </a>
   <a class="card" href="{{ '/pages/data-assimilation' | relative_url }}">

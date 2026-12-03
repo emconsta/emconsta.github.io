@@ -6,7 +6,7 @@ description: Group
 
 # Research Group
 
-My group works at the intersection of scientific computing, applied mathematics, and scientific machine learning, with an emphasis on scalable algorithms for modeling, simulation, and inference.
+My group works at the intersection of scientific computing, applied mathematics, artificial intelligence, and scientific machine learning, with an emphasis on scalable algorithms for modeling, simulation, and inference.
 
 <div class="group-overview">
   <div class="group-overview__stats">

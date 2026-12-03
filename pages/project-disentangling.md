@@ -4,7 +4,7 @@ title: "Project: Disentangled latent spaces"
 description: "Disentangled latent spaces project overview"
 ---
 
-# SciML Project: Disentangled latent spaces
+# Disentangled latent spaces (AI and SciML)
 
 <script>
   window.MathJax = {
@@ -25,7 +25,7 @@ description: "Disentangled latent spaces project overview"
     The same latent-space design appears in three successive developments: Aux-VAE for representation learning, DL-CFM for higher-fidelity scientific generation, and disentangled deep priors for Bayesian inverse problems.
   </p>
   <div class="project-overview__meta">
-    <span class="pill">Thrust: Scientific machine learning</span>
+    <span class="pill">Thrust: AI &amp; SciML</span>
     <span class="pill">Core idea: Guided and residual latent blocks</span>
     <span class="pill">Applications: Scientific generative modeling, cosmology, inverse problems</span>
   </div>
@@ -192,7 +192,7 @@ That is useful when the goal is not merely to fit observations, but to recover a
 ## Related pages {#related-pages}
 
 - [Projects index]({{ '/pages/projects' | relative_url }})
-- [Scientific machine learning]({{ '/pages/sciml' | relative_url }})
+- [AI and scientific machine learning]({{ '/pages/sciml' | relative_url }})
 - [Uncertainty quantification & data assimilation]({{ '/pages/data-assimilation' | relative_url }})
 
 ## References for deeper dive {#references}

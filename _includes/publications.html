@@ -5,8 +5,16 @@
   {%- assign pubs = pubs | where: "type", include.type -%}
 {%- endif -%}
 
-{%- if include.tag -%}
-  {%- assign pubs = pubs | where_exp: "p", "p.tags contains include.tag" -%}
+{%- assign tag_filter = include.tags | default: include.tag -%}
+{%- if tag_filter -%}
+  {%- assign tags = tag_filter | split: "," -%}
+  {%- assign matches = "" | split: "," -%}
+  {%- for tag in tags -%}
+    {%- assign selected_tag = tag | strip -%}
+    {%- assign tagged_pubs = pubs | where_exp: "p", "p.tags contains selected_tag" -%}
+    {%- assign matches = matches | concat: tagged_pubs -%}
+  {%- endfor -%}
+  {%- assign pubs = matches | uniq -%}
 {%- endif -%}
 
 {%- if include.featured == "true" -%}

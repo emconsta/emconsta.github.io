@@ -1,10 +1,10 @@
 ---
 layout: default
-title: "Project: Hybrid ML-PDE for SciML"
+title: "Hybrid ML-PDE models for AI and SciML"
 description: "Hybrid ML-PDE project overview"
 ---
 
-# SciML Project: Hybrid ML-PDE Models
+# Hybrid ML-PDE models (AI and SciML)
 
 <script>
   window.MathJax = {
@@ -25,7 +25,7 @@ description: "Hybrid ML-PDE project overview"
     The objective is to preserve the numerical structure of scientific simulations while improving long-horizon accuracy and computational efficiency.
   </p>
   <div class="project-overview__meta">
-    <span class="pill">Thrust: Scientific machine learning</span>
+    <span class="pill">Thrust: AI &amp; SciML</span>
     <span class="pill">Scope: Hybrid ML + PDE solvers</span>
     <span class="pill">Participants: Junoh Jung, Shinhoo Kang, Emil M Constantinescu</span>
   </div>
@@ -153,7 +153,7 @@ In periodic flow past a cylinder, a small error in vortex-shedding frequency acc
 ## Related pages
 
 - [Projects index]({{ '/pages/projects' | relative_url }})
-- [Scientific machine learning]({{ '/pages/sciml' | relative_url }})
+- [AI and scientific machine learning]({{ '/pages/sciml' | relative_url }})
 - [PDE & AMR]({{ '/pages/amr' | relative_url }})
 
 ## Funding {#funding}
