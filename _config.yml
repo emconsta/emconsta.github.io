@@ -73,7 +73,8 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
-  - legacy
+  - _local/
   - AGENTS.md
+  - AGENTS_local.md
   - CLAUDE.md
   - last.sh
