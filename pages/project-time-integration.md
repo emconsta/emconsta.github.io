@@ -298,7 +298,7 @@ parameters and requires careful stability analysis.
 
 - [Projects index]({{ '/pages/projects' | relative_url }})
 - [Time integration research area]({{ '/pages/time-stepping' | relative_url }})
-- [PDE & AMR]({{ '/pages/amr' | relative_url }})
+- [Numerical PDEs and adaptive mesh refinement]({{ '/pages/amr' | relative_url }})
 
 ## Funding {#funding}
 

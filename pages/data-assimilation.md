@@ -6,9 +6,9 @@ description: Uncertainty quantification, data assimilation, and sensitivity anal
 
 # Uncertainty quantification & data assimilation
 
-**Uncertainty quantification (UQ)** focuses on characterizing uncertainty in outputs from computational simulations given uncertainty in parameters, data, and model structure.
+I combine physical models with observations to estimate hidden states and parameters, determine which quantities the data constrain, and quantify the uncertainty in a forecast. In atmospheric chemistry, for example, a concentration measurement at one location can inform an estimate downwind. How far its influence should extend depends on how transport shapes correlations in forecast errors.
 
-**Data assimilation (DA)** combines measurements and model predictions to obtain accurate estimates of the system state and uncertain parameters; it is central to weather and climate analysis and forecasting.
+I develop ensemble and variational data assimilation methods for these problems. My work on optimal experimental design asks which measurements would most reduce uncertainty in the quantity we want to predict, so that the choice can guide data collection.
 
 ## Featured project
 

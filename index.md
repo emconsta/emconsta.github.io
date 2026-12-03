@@ -56,33 +56,31 @@ description: Homepage of Emil Constantinescu
     </div>
   </div>
 
-  <p class="home-section-intro">Core research themes and representative directions.</p>
-
-  <p>My research brings artificial intelligence (AI) and scientific machine learning (SciML) to modeling and inference in complex dynamical systems. I develop scalable methods for uncertainty quantification and data assimilation, robust time integration schemes for stiff and multiscale dynamics, and adaptive mesh refinement techniques for PDE simulation.</p>
+  <p class="home-section-intro">My research brings artificial intelligence (AI) and scientific machine learning (SciML) to modeling and inference in complex dynamical systems. I develop models that learn from data while respecting physical structure, and methods for estimating uncertainty and numerical error in their predictions. Applications range from simulating fluid flows to assessing power-grid reliability.</p>
 
   <div class="cards cards--research cards--compact">
     <a class="card" href="{{ '/pages/sciml' | relative_url }}">
       <h3 class="card__title">AI and scientific machine learning</h3>
       <p class="card__tag">Focus: AI &amp; SciML</p>
-      <p class="card__desc">Learning theory, hybrid physics/ML models, and AI-assisted solvers.</p>
+      <p class="card__desc">Study how neural networks learn compositional structure and use learned corrections and AI agents to improve simulations.</p>
       <p class="card__meta">Selected papers and background →</p>
     </a>
     <a class="card" href="{{ '/pages/data-assimilation' | relative_url }}">
       <h3 class="card__title">Uncertainty quantification &amp; data assimilation</h3>
       <p class="card__tag">Focus: UQ/DA</p>
-      <p class="card__desc">Inverse problems, sensitivity analysis, and scalable data assimilation.</p>
+      <p class="card__desc">Infer states and parameters from observations, quantify forecast uncertainty, and identify the most informative measurements.</p>
       <p class="card__meta">Selected papers and background →</p>
     </a>
     <a class="card" href="{{ '/pages/time-stepping' | relative_url }}">
       <h3 class="card__title">Time integration</h3>
       <p class="card__tag">Focus: Time stepping</p>
-      <p class="card__desc">Robust time-stepping for stiff and multiscale dynamics (IMEX, multirate, adjoints), with PETSc and DESolve implementations.</p>
+      <p class="card__desc">Integrate fast and slow dynamics efficiently and estimate how much numerical error accumulates over a simulation.</p>
       <p class="card__meta">Selected papers and background →</p>
     </a>
     <a class="card" href="{{ '/pages/amr' | relative_url }}">
-      <h3 class="card__title">PDE &amp; AMR</h3>
+      <h3 class="card__title">Numerical PDEs and adaptive mesh refinement</h3>
       <p class="card__tag">Focus: PDE/AMR</p>
-      <p class="card__desc">High-fidelity PDE simulation with adaptive mesh refinement and scalable solvers.</p>
+      <p class="card__desc">Resolve local flow features with adaptive meshes and improve coarse-grid accuracy with learned corrections.</p>
       <p class="card__meta">Selected papers and background →</p>
     </a>
   </div>

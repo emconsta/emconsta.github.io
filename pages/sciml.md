@@ -6,7 +6,7 @@ description: Artificial intelligence (AI) and scientific machine learning (SciML
 
 # AI and scientific machine learning {#scientific-machine-learning}
 
-My research in artificial intelligence (AI) and scientific machine learning (SciML) connects learning theory with the design of numerical solvers. I use differentiable simulation to train surrogate and reduced-order models that incorporate physical structure, and I study how those models can support inference and uncertainty quantification.
+I study how the structure of a learning problem affects how much data a neural network needs. In scientific simulations, I use the governing equations to decide where a learned correction should enter a solver and train it by differentiating through the simulation. For inverse problems, I develop generative models with separate latent variables for known physical drivers and for the variability those drivers leave unexplained.
 
 ## Featured projects
 
@@ -28,7 +28,9 @@ My research in artificial intelligence (AI) and scientific machine learning (Sci
 
 ## Proceedings / presentations
 
-The AAAI-27 paper identifies compositional functions for which the sample requirements of neural tangent kernel regression grow exponentially with depth while those of the corresponding neural network class grow polynomially. The AIAA SciTech 2027 paper uses a language model to propose solver settings and flow diagnostics to evaluate them, reducing phase drift in simulations of periodic wakes.
+The AAAI-27 paper asks when network depth makes a compositional function easier to learn. For a family of functions built by repeatedly composing a simple map, the sample requirement grows exponentially with depth for neural tangent kernel regression and only polynomially for the network class studied.
+
+The AIAA SciTech 2027 paper addresses a practical problem in flow simulation. A small error in vortex-shedding frequency causes a simulated wake to drift out of phase over many cycles. A language model proposes solver settings, and flow diagnostics from a short high-order run guide corrections to the low-order simulation.
 
 {% include publications.html type="proceedings" tags="sciml,ai" %}
 

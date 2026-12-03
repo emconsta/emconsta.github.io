@@ -1,12 +1,14 @@
 ---
 layout: default
 title: Time integration
-description: Time integration and multirate methods
+description: Time integration for stiff and multiscale dynamics, multirate methods, and global error estimation.
 ---
 
 # Time integration
 
-Time-stepping methods are algorithms for the numerical solution of ordinary differential equations and the time evolution of PDE discretizations. I work on advanced time-integration techniques including general linear methods, implicit–explicit (IMEX) schemes, and multirate time-stepping algorithms. Many of these methods are implemented in PETSc and DESolve.
+I develop time integrators for systems in which fast and slow processes interact. Implicit–explicit (IMEX) schemes treat stiff terms implicitly while advancing other terms explicitly. Multirate methods allow different components of the same system to advance at different time steps.
+
+For long simulations, I also develop global error estimators to track how much time-discretization error has accumulated by the time a prediction is needed. This work includes general linear methods and implementations in PETSc and DESolve.
 
 <div class="project-overview">
   <p class="project-overview__lead">Software and project links for this research area.</p>

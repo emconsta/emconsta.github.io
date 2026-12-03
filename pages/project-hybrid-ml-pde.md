@@ -154,7 +154,7 @@ In periodic flow past a cylinder, a small error in vortex-shedding frequency acc
 
 - [Projects index]({{ '/pages/projects' | relative_url }})
 - [AI and scientific machine learning]({{ '/pages/sciml' | relative_url }})
-- [PDE & AMR]({{ '/pages/amr' | relative_url }})
+- [Numerical PDEs and adaptive mesh refinement]({{ '/pages/amr' | relative_url }})
 
 ## Funding {#funding}
 

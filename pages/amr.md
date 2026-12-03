@@ -1,12 +1,14 @@
 ---
 layout: default
-title: PDE & AMR
-description: PDE simulation with adaptive mesh refinement (AMR)
+title: Numerical PDEs and adaptive mesh refinement
+description: Adaptive meshes and learned coarse-grid corrections for numerical solutions of partial differential equations.
 ---
 
-# PDE & AMR
+# Numerical PDEs and adaptive mesh refinement {#pde--amr}
 
-Many real-world applications require large-scale numerical solutions of PDEs. I work on scalable simulation algorithms and adaptive mesh refinement (AMR), which dynamically refines space/time resolution in regions where solution features require it.
+I develop numerical methods for partial differential equations (PDEs) that concentrate computational effort where it matters for the solution. In atmospheric transport, for example, adaptive mesh refinement (AMR) can put smaller cells along a pollutant plume as it moves, while retaining a coarser mesh elsewhere.
+
+In fluid simulations I also study what accuracy can be recovered on a fixed coarse mesh. I use high-resolution simulations to learn corrections for finite element, discontinuous Galerkin, and spectral element discretizations, then test whether the corrected flow remains accurate and stable over time.
 
 <img src="{{ '/assets/images/research/grid_refined.jpg' | relative_url }}" alt="Adaptive mesh refinement example" width="420" />
 
@@ -14,7 +16,7 @@ Many real-world applications require large-scale numerical solutions of PDEs. I 
 
 <div class="project-callout">
   <h3>Hybrid ML-PDE for accelerated simulation</h3>
-  <p>Includes learned corrections embedded in PDE discretizations, with direct relevance to stable, scalable simulation pipelines.</p>
+  <p>Examples include learning a correction in the weak form of the momentum equation and testing how well a coarse-grid solver reproduces vortex shedding.</p>
   <p><a href="{{ '/pages/project-hybrid-ml-pde' | relative_url }}">View project details</a></p>
 </div>
 
