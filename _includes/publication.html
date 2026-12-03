@@ -6,7 +6,7 @@
   {%- if pub.title != empty %} <strong>{{ pub.title }}</strong>.{%- endif -%}
   {%- if pub.venue != empty %} <em>{{ pub.venue }}</em>{%- endif -%}
   {%- if pub.volume != empty -%}{% if pub.venue != empty %}, {% else %} {% endif %}Vol. {{ pub.volume }}{%- if pub.number != empty -%}({{ pub.number }}){%- endif -%}{%- endif -%}
-  {%- if pub.pages != empty -%}{% if pub.volume != empty %}; {% elsif pub.venue != empty %}, {% else %} {% endif %}Pages {{ pub.pages }}{%- endif -%}
+  {%- if pub.pages != empty -%}{% if pub.volume != empty %}; {% elsif pub.venue != empty %}, {% else %} {% endif %}{{ pub.locator_label | default: "Pages" }} {{ pub.pages }}{%- endif -%}
   {%- if pub.year != empty -%}{% if pub.pages != empty %}, {% elsif pub.volume != empty %}, {% elsif pub.venue != empty %}, {% else %} {% endif %}{{ pub.year }}{%- endif -%}.
 {% endcapture %}
 

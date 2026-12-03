@@ -189,10 +189,11 @@
   title: Improving the predictability of the Madden-Julian oscillation at subseasonal scales with Gaussian
     process models
   authors: Haoyuan Chen, Emil M Constantinescu, Vishwas Rao, and Cristiana Stan
-  venue: JAMES - Machine learning application to Earth system modeling
+  venue: Journal of Advances in Modeling Earth Systems
   volume: '17'
   number: '5'
   pages: e2023MS004188
+  locator_label: Article
   year: 2025
   doi: 10.1029/2023MS004188
   arxiv: '2505.15934'
@@ -355,10 +356,11 @@
   title: Optimal checkpointing for adjoint multistage time-stepping schemes
   authors: Hong Zhang and Emil M Constantinescu
   venue: Journal of Computational Science
-  volume: '366'
+  volume: '66'
   number: []
-  pages: []
-  year: 2022
+  pages: '101913'
+  locator_label: Article
+  year: 2023
   doi: 10.1016/j.jocs.2022.101913
   arxiv: '2106.13879'
   pdf: []
@@ -400,18 +402,17 @@
   featured: true
 - id: rao-2022-aieada-1-0-efficient-high-dimensional-variational-data
   type: journal
-  title: 'AIEADA 1.0: Efficient high-dimensional variational data assimilation with machine-learned reduced-order
-    models,'
-  authors: Romit Maulik Vishwas Rao, Jiali Wang, Gianmarco Mengaldo, Emil M Constantinescu, Bethany Lusch,
-    Prasanna Balaprakash, Ian Foster, Rao Kotamarthi
-  venue: GMDD
-  volume: []
-  number: []
-  pages: []
+  title: Efficient high-dimensional variational data assimilation with machine-learned reduced-order models
+  authors: Romit Maulik, Vishwas Rao, Jiali Wang, Gianmarco Mengaldo, Emil Constantinescu, Bethany Lusch,
+    Prasanna Balaprakash, Ian Foster, and Rao Kotamarthi
+  venue: Geoscientific Model Development
+  volume: '15'
+  number: '8'
+  pages: 3433-3445
   year: 2022
-  doi: 10.5194/gmd-2021-415
+  doi: 10.5194/gmd-15-3433-2022
   arxiv: '2112.07856'
-  pdf: https://arxiv.org/pdf/2112.07856.pdf
+  pdf: https://gmd.copernicus.org/articles/15/3433/2022/gmd-15-3433-2022.pdf
   tags:
   - data-assimilation
   - sciml
@@ -434,13 +435,14 @@
   featured: true
 - id: kim-2022-gpu-accelerated-weno-schemes-for-the-dns
   type: journal
-  title: GPU-accelerated WENO schemes for the DNS of compressible turbulent flows
+  title: GPU-accelerated DNS of compressible turbulent flows
   authors: Youngdae Kim, Debojyoti Ghosh, Emil M Constantinescu, and Ramesh Balakrishnan
   venue: Computers & Fluids
   volume: '251'
   number: []
   pages: '105744'
-  year: 2022
+  locator_label: Article
+  year: 2023
   doi: 10.1016/j.compfluid.2022.105744
   arxiv: '2211.16718'
   pdf: []
@@ -1087,13 +1089,13 @@
   featured: []
 - id: zhang-2008-an-adjoint-sensitivity-analysis-and-4d-var
   type: journal
-  title: An adjoint sensitivity analysis and 4D-Var data assimilation study of Texas air quality,
+  title: An adjoint sensitivity analysis and 4D-Var data assimilation study of Texas air quality
   authors: Lin Zhang, Emil M Constantinescu, Adrian Sandu, Youhua Tang, Tianfeng Chai, Gregory R. Carmichael,
     Daewon Byun, and Eduardo Olaguer
-  venue: [Atmospheric Environment (special ACM issue)]
+  venue: Atmospheric Environment
   volume: '42'
   number: '23'
-  pages: 5787 - 5804
+  pages: 5787-5804
   year: 2008
   doi: 10.1016/j.atmosenv.2008.03.048
   arxiv: []
@@ -1295,15 +1297,15 @@
     models
   authors: Arkaprabha Ganguli, Anirban Samaddar, Florian Kéruzoré, Nesar Ramachandra, Julie Bessac,
     Sandeep Madireddy, and Emil M Constantinescu
-  venue: Machine Learning and the Physical Sciences, part of the 38th Conference on Neural Information
+  venue: Machine Learning and the Physical Sciences Workshop at the 39th Conference on Neural Information
     Processing Systems (NeurIPS)
   volume: []
   number: []
   pages: []
   year: 2025
   doi: []
-  arxiv: '2602.23518'
-  pdf: https://arxiv.org/pdf/2602.23518.pdf
+  arxiv: []
+  pdf: https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_246.pdf
   tags:
   - sciml
   featured: []
@@ -1466,7 +1468,7 @@
   number: []
   pages: 644-656
   year: 2016
-  doi: 10.1007/978-3-319-43659-3
+  doi: 10.1007/978-3-319-43659-3_47
   arxiv: []
   pdf: []
   tags:
@@ -1510,12 +1512,12 @@
   type: proceedings
   title: Constrained policy optimization for stochastic optimal control under nonstationary uncertainties
   authors: Sungho Shin, François Pacaud, Emil M Constantinescu, and Mihai Anitescu
-  venue: Advances in Automotive Control
+  venue: American Control Conference (ACC)
   volume: []
   number: []
-  pages: [634-639]
-  year: 2022
-  doi: [10.23919/ACC55779.2023.10156553]
+  pages: 634-639
+  year: 2023
+  doi: 10.23919/ACC55779.2023.10156553
   arxiv: '2209.13050'
   pdf: []
   tags:
@@ -1846,7 +1848,7 @@
   number: []
   pages: []
   year: 2025
-  doi: []
+  doi: 10.2172/2998643
   arxiv: []
   pdf: []
   tags:
