@@ -117,6 +117,8 @@ A recent extension moves this idea into production-scale spectral-element simula
 
 Complementary work on physics-informed B-splines provides continuous, differentiable approximations of flow data rather than another solver correction. The framework uses compactly supported spline bases with exact derivatives and physics-informed residuals, which makes it useful for reconstructing, analyzing, and visualizing flow fields in a form that remains compatible with downstream PDE-based diagnostics.
 
+In periodic flow past a cylinder, a small error in vortex-shedding frequency accumulates over many cycles. The SciTech study uses a brief high-order simulation to estimate that frequency and guide corrections to the low-order solver. A language model proposes settings that are evaluated against flow diagnostics during the run.
+
 ## Representative results {#results}
 
 <div class="project-media-card">
@@ -163,8 +165,9 @@ Complementary work on physics-informed B-splines provides continuous, differenti
 
 ## References for deeper dive {#references}
 
-1. Junoh Jung, Emil M Constantinescu, Riccardo Balin, and Bethany Lusch. *A hybrid physics-machine-learning framework for enhancing coarse-grid spectral element simulations for large-scale computing*. AIAA AVIATION 2026 Forum, 2026. [DOI](https://doi.org/10.2514/6.2026-4474) [PDF](https://arc.aiaa.org/doi/pdf/10.2514/6.2026-4474)
+1. Junoh Jung, Emil M Constantinescu, Riccardo Balin, and Bethany Lusch. *A hybrid physics-machine-learning framework for enhancing coarse-grid spectral element simulations for large-scale computing*. AIAA AVIATION 2026 Forum, San Diego, CA, June 8–12, 2026. [DOI](https://doi.org/10.2514/6.2026-4474) [PDF](https://arc.aiaa.org/doi/pdf/10.2514/6.2026-4474)
 2. Junoh Jung, David Lenz, Emil M Constantinescu, and Tom Peterka. *A physics-informed B-spline framework for continuous approximation of flow data*. Computer Methods in Applied Mechanics and Engineering, Vol. 463(B), Pages 119436, 2027. [DOI](https://doi.org/10.1016/j.cma.2026.119436) [arXiv](https://arxiv.org/abs/2606.10335) [PDF](https://arxiv.org/pdf/2606.10335.pdf)
-3. Junoh Jung and Emil M Constantinescu. *Learning differentiable weak-form corrections to accelerate finite element simulations*. ASME Fluids Engineering Division Summer Meeting (FEDSM 2026), paper 182436, Bellevue, Washington, USA, July 26–29, 2026. [ASME programme](https://fedsm.secure-platform.com/a/solicitations/278/sessiongallery/23873/application/182436) [arXiv](https://arxiv.org/abs/2601.20019)
+3. Junoh Jung and Emil M Constantinescu. *Learning differentiable weak-form corrections to accelerate finite element simulations*. Proceedings of the ASME Fluids Engineering Division Summer Meeting (FEDSM 2026), Bellevue, Washington, USA, July 26–29, 2026. Vol. 1, paper V001T01A001. [DOI](https://doi.org/10.1115/FEDSM2026-182436) [ASME programme](https://fedsm.secure-platform.com/a/solicitations/278/sessiongallery/23873/application/182436) [arXiv](https://arxiv.org/abs/2601.20019)
 4. Shinhoo Kang and Emil M Constantinescu. *Differentiable DG with neural operator source term correction* (2025). [arXiv](https://arxiv.org/abs/2310.18897)
 5. Shinhoo Kang and Emil M Constantinescu. *Learning subgrid-scale models with neural ordinary differential equations*. Computers and Fluids, 2023. [DOI](https://doi.org/10.1016/j.compfluid.2023.105919) [arXiv](https://arxiv.org/abs/2212.09967)
+6. Junoh Jung, Riccardo Balin, and Emil M Constantinescu. *Agentic orchestration of hybrid physics-machine learning solvers for periodic wake flows*. AIAA SciTech Forum, Orlando, FL, January 11–15, 2027. [arXiv](https://arxiv.org/abs/2612.00642)

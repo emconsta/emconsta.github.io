@@ -204,6 +204,6 @@ That is useful when the goal is not merely to fit observations, but to recover a
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
   {%- assign p = site.data.publications | where: "id", "ganguli-2026-disentangled-deep-priors-for-bayesian-inverse" | first -%}
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
-  {%- assign p = site.data.publications | where: "id", "ganguli-2026-function-space-dichotomy-for-compositional-learning" | first -%}
+  {%- assign p = site.data.publications | where: "id", "ganguli-2027-function-space-dichotomy-for-compositional-learning" | first -%}
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
 </ul>

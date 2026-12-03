@@ -1,20 +1,68 @@
 # Publication metadata for the site (edit this file directly).
 # Use `[]` for missing values so they don’t render.
-- id: ganguli-2026-function-space-dichotomy-for-compositional-learning
-  type: journal
+- id: jung-2027-agentic-orchestration-of-hybrid-physics-machine-learning-solvers
+  type: proceedings
+  title: Agentic orchestration of hybrid physics-machine learning solvers for periodic wake flows
+  authors: Junoh Jung, Riccardo Balin, and Emil M Constantinescu
+  venue: AIAA SciTech Forum, Orlando, FL, January 11–15
+  volume: []
+  number: []
+  pages: []
+  year: 2027
+  doi: []
+  arxiv: '2612.00642'
+  pdf: https://arxiv.org/pdf/2612.00642
+  tags:
+  - sciml
+  - amr
+  - time-stepping
+  featured: true
+- id: ganguli-2027-function-space-dichotomy-for-compositional-learning
+  type: proceedings
   title: 'A function-space dichotomy for compositional learning: Exponential sub-optimality of the
     neural tangent kernel'
   authors: Arkaprabha Ganguli and Emil M Constantinescu
+  venue: 41st AAAI Conference on Artificial Intelligence (AAAI-27), in press
+  volume: []
+  number: []
+  pages: []
+  year: 2027
+  doi: []
+  arxiv: '2607.06382'
+  pdf: https://arxiv.org/pdf/2607.06382.pdf
+  tags:
+  - sciml
+  featured: true
+- id: george-2026-coherent-control-in-phase-space
+  type: journal
+  title: 'Coherent control in phase space: Steering dynamics with protocols designed via optimal transport'
+  authors: Jithin D. George, Sraddha Agrawal, Stephen K. Gray, Emil M Constantinescu, and Pierre Darancet
   venue: Submitted
   volume: []
   number: []
   pages: []
   year: 2026
   doi: []
-  arxiv: '2607.06382'
-  pdf: https://arxiv.org/pdf/2607.06382.pdf
+  arxiv: '2612.04004'
+  pdf: https://arxiv.org/pdf/2612.04004
   tags:
   - sciml
+  - time-stepping
+  featured: true
+- id: cloet-2026-quantifying-the-shadow-ambiguity-in-deeply-virtual-compton-scattering
+  type: journal
+  title: Quantifying the shadow ambiguity in deeply virtual Compton scattering
+  authors: Ian Cloët, Emil M Constantinescu, Arkaprabha Ganguli, Eric Moffat, and John Terry
+  venue: Submitted
+  volume: []
+  number: []
+  pages: []
+  year: 2026
+  doi: []
+  arxiv: '2612.00206'
+  pdf: https://arxiv.org/pdf/2612.00206
+  tags:
+  - data-assimilation
   featured: true
 - id: barry-2026-event-level-qcd-inference-framework-for-quark
   type: journal
@@ -73,7 +121,7 @@
   title: A hybrid physics-machine-learning framework for enhancing coarse-grid spectral element simulations
     for large-scale computing
   authors: Junoh Jung, Emil M Constantinescu, Riccardo Balin, and Bethany Lusch
-  venue: AIAA AVIATION 2026 Forum
+  venue: AIAA AVIATION 2026 Forum, San Diego, CA, June 8–12
   volume: []
   number: []
   pages: []
@@ -1226,13 +1274,13 @@
   type: proceedings
   title: Learning differentiable weak-form corrections to accelerate finite element simulations
   authors: Junoh Jung and Emil M Constantinescu
-  venue: ASME Fluids Engineering Division Summer Meeting (FEDSM 2026), paper 182436,
+  venue: Proceedings of the ASME Fluids Engineering Division Summer Meeting (FEDSM 2026), paper 182436,
     Bellevue, Washington, USA, July 26–29
-  volume: []
+  volume: '1'
   number: []
-  pages: []
+  pages: V001T01A001
   year: 2026
-  doi: []
+  doi: 10.1115/FEDSM2026-182436
   arxiv: '2601.20019'
   pdf: https://arxiv.org/pdf/2601.20019.pdf
   tags:
