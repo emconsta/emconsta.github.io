@@ -103,7 +103,7 @@ description: Homepage of Emil Constantinescu
 
   <p class="home-section-intro">Current project overviews and research-thrust pages.</p>
 
-  <div class="cards cards--home-projects cards--compact">
+  <div class="cards cards--projects cards--home-projects cards--compact">
     <a class="card project-card" href="{{ '/pages/project-power-grid' | relative_url }}">
       <p class="card__tag">Power grid</p>
       <h3 class="card__title">Power Grid and Uncertainty Quantification</h3>

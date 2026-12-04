@@ -39,7 +39,7 @@ See the [Group page]({{ '/pages/group' | relative_url }}) for my current and for
 
 ## Featured projects {#project-pages}
 
-<div class="cards">
+<div class="cards cards--projects">
   <a class="card project-card" href="{{ '/pages/project-power-grid' | relative_url }}">
     <h3 class="card__title">Power Grid and Uncertainty Quantification</h3>
     <p class="card__desc">How much additional load can a grid carry under uncertain weather and operating conditions? This work combines probabilistic forecasts, dynamic simulation, and data-driven estimates of operating margins.</p>

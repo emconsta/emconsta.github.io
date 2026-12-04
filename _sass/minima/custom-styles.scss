@@ -444,22 +444,26 @@ body {
   @include relative-font-size(0.9);
 }
 
-.cards--research {
+.cards--research,
+.cards--projects {
   grid-auto-rows: 1fr;
   align-items: stretch;
 }
 
-.cards--research .card {
+.cards--research .card,
+.project-card {
   display: flex;
   flex-direction: column;
 }
 
-.cards--research .card__meta {
+.cards--research .card__meta,
+.project-card .card__meta {
   margin-top: auto;
   padding-top: 12px;
 }
 
-.cards--research.cards--compact .card__meta {
+.cards--research.cards--compact .card__meta,
+.cards--compact .project-card .card__meta {
   padding-top: 8px;
 }
 
@@ -527,10 +531,6 @@ body {
 
 .project-card {
   max-width: 900px;
-}
-
-.cards--home-projects {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .cards--home-projects .project-card {
