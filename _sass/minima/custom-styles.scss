@@ -444,14 +444,14 @@ body {
   @include relative-font-size(0.9);
 }
 
+.cards--research {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
 .cards--research .card {
   display: flex;
   flex-direction: column;
-  min-height: 228px;
-}
-
-.cards--research.cards--compact .card {
-  min-height: 0;
 }
 
 .cards--research .card__meta {

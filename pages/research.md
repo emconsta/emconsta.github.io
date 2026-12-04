@@ -14,7 +14,7 @@ See the [Group page]({{ '/pages/group' | relative_url }}) for my current and for
 
 ## Research areas
 
-<div class="cards">
+<div class="cards cards--research">
   <a class="card" href="{{ '/pages/sciml' | relative_url }}">
     <h3 class="card__title">AI and scientific machine learning</h3>
     <p class="card__desc">Study how neural networks learn compositional structure and use learned corrections and AI agents to improve simulations.</p>
