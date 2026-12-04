@@ -1,10 +1,10 @@
 ---
 layout: default
 title: "Project: Time integration"
-description: "Time integration project overview"
+description: "Time-stepping methods for stiff and multiscale systems, with estimates of accumulated numerical error."
 ---
 
-# Time Integration Project: Robust time stepping for stiff and multiscale PDEs
+# Time integration for stiff and multiscale PDEs
 
 <script>
   window.MathJax = {
@@ -21,15 +21,11 @@ description: "Time integration project overview"
 
 <div class="project-overview">
   <p class="project-overview__lead">
-    This project develops time integration algorithms for stiff and multiscale dynamical systems arising
-    from PDE discretizations. The focus is on methods that remain accurate in long simulations while
-    scaling to large problems: strong-stability-preserving (SSP) schemes, general linear methods (GLMs),
-    implicit-explicit (IMEX) integration, multirate time stepping, and global error estimation.
+    A fine spatial mesh can force a simulation to take very small time steps, even when the quantity of interest changes slowly. We develop methods that treat stiff terms implicitly, use smaller steps where the dynamics require them, and estimate how much error has accumulated by the end of a run.
   </p>
   <div class="project-overview__meta">
-    <span class="pill">Thrust: Time integration</span>
-    <span class="pill">Scope: SSP, GLM, IMEX, multirate, global error estimation</span>
-    <span class="pill">Implementation: PETSc TS and DESolve</span>
+    <span class="pill">Numerical time integration</span>
+    <span class="pill">PETSc TS and DESolve</span>
   </div>
 </div>
 
@@ -46,68 +42,49 @@ description: "Time integration project overview"
 
 <div class="cards project-key-grid">
   <article class="card project-key-card">
-    <p class="card__tag">Scientific question</p>
-    <h3 class="card__title">How should time integrators adapt to stiff, multiscale dynamics?</h3>
-    <p class="card__desc">After spatial discretization, many PDEs become very large ODE or DAE systems whose fastest scales can dominate stability, cost, and accumulated error.</p>
+    <h3 class="card__title">Stability</h3>
+    <p class="card__desc">A method can amplify a decaying mode if the time step is too large. The fastest mode can set the step size for the whole calculation.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Core idea</p>
-    <h3 class="card__title">Exploit structure instead of brute force</h3>
-    <p class="card__desc">The methods here use SSP design, implicit-explicit splitting, multirate partitions, and explicit global-error tracking to target the right source of difficulty in each problem.</p>
+    <h3 class="card__title">Accuracy</h3>
+    <p class="card__desc">A stable step can still be too long to resolve the timing of a wave. Errors from successive steps can also accumulate.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Practical outcome</p>
-    <h3 class="card__title">Algorithms that land in production software</h3>
-    <p class="card__desc">A key objective is not just analysis, but methods that can be implemented in libraries such as PETSc TS and DESolve for real scientific simulation workflows.</p>
+    <h3 class="card__title">Computational cost</h3>
+    <p class="card__desc">Taking fewer steps saves time only if the extra work per step is small enough. For an implicit method, that work includes solving equations at each step.</p>
   </article>
 </div>
 
 ## Motivation {#motivation}
 
-Many scientific applications evolve PDEs in time. After spatial discretization, these problems typically
-take the form of large ODE systems:
+Discretizing a partial differential equation (PDE) in space gives a system of ordinary differential equations or, when algebraic constraints are present, differential-algebraic equations. In the ordinary differential case, the spatial discretization gives the right-hand side $F_h$ for the time integrator.
 
 <p class="mathjax-display">\[ \frac{d u_h(t)}{dt} = F_h(u_h(t), t), \qquad u_h(0) = u_{h,0}. \]</p>
 
-Two challenges tend to dominate:
+Two properties influence the choice of integrator. In a **stiff** problem, an explicit method may need a much smaller step for stability than the solution needs for accuracy. In a **multiscale** problem, only some variables or regions may need that small step. Treating the stiff terms implicitly addresses the first difficulty. Updating different components at different rates addresses the second.
 
-1. **Stiffness**: fast physics or fine spatial scales can force prohibitively small explicit time steps.
-2. **Multiple time scales**: different components (or spatial regions) evolve at very different rates.
+## Stability and order of accuracy {#topic-ssp-glm}
 
-This project explores integrators that exploit structure (splittings, partitions, and error estimators) to
-improve efficiency while maintaining stability and reliable accuracy.
-
-## Topic 1: New methodologies for numerical integrators {#topic-ssp-glm}
-
-At the core are **one-step** (Runge-Kutta) and **multistep** (linear multistep) methods. For hyperbolic
-PDEs and nonlinear conservation laws, robustness often means preserving stability properties that are
-known to hold under forward Euler, such as monotonicity or total-variation-diminishing (TVD) behavior.
+Near a sharp front in a conservation law, a numerical oscillation can introduce a new maximum or minimum. A spatial discretization may prevent this under forward Euler stepping. We ask which higher-order methods retain that property.
 
 ### Strong stability preserving (SSP) time stepping
 
-An SSP method is designed so that, under an appropriate step-size restriction, it can be expressed as a
-convex combination of forward Euler updates. This provides a principled way to build higher-order
-methods that inherit nonlinear stability properties important in PDE simulations.
+For an explicit strong stability preserving (SSP) Runge–Kutta method, a suitable step-size restriction allows us to write the stages from convex combinations of forward Euler updates. A convex stability bound that holds for each update then carries over to the combination. One example is a bound on total variation, a measure of oscillation in the numerical solution.
 
 ### General linear methods (GLMs)
 
-GLMs unify Runge-Kutta and linear multistep methods within a single framework. A compact representation is:
+General linear methods include both Runge–Kutta and linear multistep methods. They advance intermediate stages and a set of values carried from one step to the next.
 
 <p class="mathjax-display">\[
 Y = h A F(Y) + U\,y^{[n-1]}, \qquad
 y^{[n]} = h B F(Y) + V\,y^{[n-1]},
 \]</p>
 
-where $Y$ collects stage values, $y^{[n]}$ stores the propagated solution history, and $(A,B,U,V)$ define
-the method. This view is useful for designing schemes with properties that matter in PDE settings, such
-as **high stage order** (to mitigate order reduction in stiff problems) and SSP behavior. GLMs also
-provide a natural bridge to linearly implicit (Rosenbrock-type) constructions and to methods with
-embedded error estimation.
+Here $Y$ collects the stage values, $y^{[n]}$ stores the history, and the four coefficient matrices define the method. We can choose these coefficients to increase the accuracy of the internal stages. High stage order helps mitigate the loss of accuracy that some stiff problems exhibit even when the formal order of the method is high. Related general linear formulations use linearly implicit Rosenbrock-type stages or carry an embedded error estimate.
 
 <div class="project-callout">
-  <h3>Advantages and limitations</h3>
-  <p><strong>Advantages:</strong> principled stability design (SSP) and a unified design space (GLMs) that can improve long-time robustness for PDE discretizations.</p>
-  <p><strong>Limitations:</strong> higher-order SSP/GLM designs can increase stage count or coupling complexity, and practical performance depends on implementation details (e.g., Jacobian reuse, preconditioning, and adaptivity).</p>
+  <h3>The cost of a stability bound</h3>
+  <p>A higher-order SSP method may require more stages per step. Comparing methods at a given error therefore requires counting the work per stage as well as the number of steps. For implicit stages, the ability to reuse a Jacobian or a preconditioner can change that comparison.</p>
 </div>
 
 <h3>Selected references</h3>
@@ -118,33 +95,25 @@ embedded error estimation.
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
 </ul>
 
-## Topic 2: Implicit-explicit (IMEX) and splitting methods {#topic-imex}
+## Implicit–explicit integration {#topic-imex}
 
-In many PDE models, different terms have very different stiffness and solver cost. IMEX methods start
-from an additive split
+An implicit–explicit (IMEX) method separates terms in the same evolution equation according to how they will be integrated.
 
 <p class="mathjax-display">\[ F_h(u,t) = F_E(u,t) + F_I(u,t), \]</p>
 
-where $F_E$ is treated explicitly (cheap, nonstiff) and $F_I$ is treated implicitly (stiff, but often
-structured so that robust solvers and preconditioners apply). IMEX is particularly attractive for
-multiphysics coupling and for systems where a fully implicit method would be too expensive.
+The solver evaluates $F_E$ directly and solves an equation involving $F_I$ at an implicit stage. Placing the stiff terms in $F_I$ can relax the stability restriction while keeping the implicit system smaller or easier to solve than one involving the full right-hand side.
 
 <div class="project-callout">
-  <h3>When IMEX works best</h3>
-  <p><strong>Best use cases:</strong> a clean split with a stiff component that is well-handled by scalable implicit solvers, and a nonstiff component that would otherwise enforce small explicit steps.</p>
-  <p><strong>Typical limitations:</strong> splitting error and nonlinear coupling can reduce effective order (order reduction), and stability constraints may still depend on the explicit component or on how the split is defined.</p>
+  <h3>Choosing the split</h3>
+  <p>The explicit terms must remain stable at the intended step size, and the implicit solve must be affordable. Strong coupling between the two parts can reduce the observed order of accuracy. A larger stable step need not reduce the cost of reaching a given accuracy.</p>
 </div>
 
 <div class="project-media-card">
-  <h3>Accuracy and cost tradeoffs in IMEX designs</h3>
-  <p class="project-media-card__lead">
-    IMEX design is ultimately about balancing stability and accuracy against solver cost. This figure shows
-    a representative cost-versus-error comparison across different IMEX-type strategies.
-  </p>
+  <h3>Accuracy and cost of IMEX methods</h3>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media project-media--span-2">
       <img src="{{ '/assets/images/projects/time-stepping/imex-error-vs-cpu.jpg' | relative_url }}" alt="Error versus CPU time comparison across IMEX and related methods" />
-      <figcaption>Error versus CPU time illustrates efficiency tradeoffs among IMEX variants.</figcaption>
+      <figcaption>Each curve gives error against CPU time. At a specified error, the horizontal separation measures the difference in computational cost.</figcaption>
     </figure>
   </div>
 </div>
@@ -157,56 +126,44 @@ multiphysics coupling and for systems where a fully implicit method would be too
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
 </ul>
 
-## Topic 3: Multirate methods for multiple time scales {#topic-multirate}
+## Multirate methods {#topic-multirate}
 
-Multirate methods target problems where some components evolve fast and others evolve slowly. One way to
-express this is a partition:
+A multirate integrator advances slow and fast components at different step sizes. In an additive formulation both components contribute to the same state.
 
 <p class="mathjax-display">\[ \frac{d u}{dt} = f_{\mathrm{slow}}(u,t) + f_{\mathrm{fast}}(u,t). \]</p>
 
-The goal is to take a large **macro step** for the slow dynamics while resolving the fast dynamics with
-cheaper **micro steps**, often only where needed (e.g., localized fast regions in space).
+During one **macro step** for the slow dynamics, the solver takes several **micro steps** for the fast dynamics. On a locally refined mesh, for example, only the fine cells may need the shorter step.
 
-This project studies multirate methods built from several design patterns:
-
-1. **Multirate Runge-Kutta (MRK)**: RK stages are coupled across fast/slow components with controlled
-   information exchange.
-2. **Multirate linear multistep (MR-LMM)**: multistep history is advanced with different step sizes for
-   different components.
-3. **Multirate extrapolation**: a hierarchy of solves at different resolutions is combined by
-   extrapolation to improve accuracy without fully resolving all components at the smallest step size.
+We study three ways to exchange information at these different times. Multirate Runge–Kutta methods couple the intermediate stages of the fast and slow components. Multirate Adams methods use the recent history of each component. Multirate extrapolation combines solutions at several time resolutions to increase accuracy.
 
 <div class="project-media-card">
-  <h3>Fast and slow regions, coupling, and stability</h3>
+  <h3>Numerical damping and multirate stability</h3>
   <p class="project-media-card__lead">
-    The central multirate question is how to couple fast and slow updates so that the combined method is
-    stable and accurate. The figures below illustrate fast/slow structure, error behavior, and the impact
-    of coupling choices on stability.
+    Backward Euler illustrates how time stepping can damp oscillations. The other three panels show an advection–diffusion test. Advection sets a shorter time scale in part of the domain, while diffusion restricts the step an explicit method can take.
   </p>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
-      <img src="{{ '/assets/images/projects/time-stepping/mr-fast-slow-wavespeed.png' | relative_url }}" alt="Example of a spatially varying wavespeed with fast and slow regions" />
-      <figcaption>Spatially varying fast/slow structure motivates multirate stepping.</figcaption>
+      <img src="{{ '/assets/images/projects/time-stepping/mr-fast-slow-wavespeed.png' | relative_url }}" alt="Oscillations in the backward Euler solution decrease in amplitude while those in the exact solution grow" />
+      <figcaption>Backward Euler damps this oscillation even as the amplitude of the exact solution grows.</figcaption>
     </figure>
     <figure class="project-media">
-      <img src="{{ '/assets/images/projects/time-stepping/mr-system-fast-slow-error.png' | relative_url }}" alt="Error behavior for system, fast, and slow components as a function of time step" />
-      <figcaption>Different components can exhibit different error sensitivity to the step size.</figcaption>
+      <img src="{{ '/assets/images/projects/time-stepping/mr-system-fast-slow-error.png' | relative_url }}" alt="Wave speed versus position for two ratios between the fastest and slowest wave speeds" />
+      <figcaption>The blue and orange curves show the prescribed wave speed for fast-to-slow ratios of 2:1 and 4:1. Faster waves on the left require smaller explicit steps for advection.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/time-stepping/mr-unstable.png' | relative_url }}" alt="An unstable multirate integration example with blow-up behavior" />
-      <figcaption>Naive coupling can produce severe instabilities in multirate settings.</figcaption>
+      <figcaption>At a 2:1 step ratio, the fully explicit multirate method becomes unstable at the chosen step size because of diffusion.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/time-stepping/mr-stable.png' | relative_url }}" alt="A stable multirate integration example" />
-      <figcaption>Structured coupling stabilizes multirate integration in the same setting.</figcaption>
+      <figcaption>At the same step sizes, treating diffusion implicitly and retaining multirate explicit advection gives a stable solution.</figcaption>
     </figure>
   </div>
 </div>
 
 <div class="project-callout">
-  <h3>Advantages and limitations</h3>
-  <p><strong>Advantages:</strong> reduces cost by resolving fast dynamics only as needed while taking large steps for slow dynamics.</p>
-  <p><strong>Limitations:</strong> stability and accuracy depend on coupling design; fast/slow partitions that change in time or space require careful treatment to avoid drift or instability.</p>
+  <h3>When local stepping saves work</h3>
+  <p>The saving depends on how much of the domain can use the larger step. If the fast region moves, the solver must update the partition and still exchange values consistently at its boundary.</p>
 </div>
 
 <h3>Selected references</h3>
@@ -219,15 +176,11 @@ This project studies multirate methods built from several design patterns:
   {%- if p -%}{%- include publication.html pub=p -%}{%- endif -%}
 </ul>
 
-## Topic 4: Global error estimation and control {#topic-global-error}
+## Estimating accumulated error {#topic-global-error}
 
-Most adaptive time integrators choose the time step by controlling a **local error estimate** (LEE), for example from an embedded method pair.
-This is effective for short integrations, but it does not directly control the **global error** $e^{[n]} = y^{[n]} - y(t_n)$, which can drift above
-tolerance over long horizons or in problems with unstable components.
+An adaptive integrator often compares two approximations over one step to estimate the **local error**. The error at the end of the integration, $e^{[n]} = y(t_n) - y^{[n]}$, also depends on how the equations amplify or damp errors from earlier steps. It can exceed the requested tolerance even when every step passes the local test.
 
-Global error estimation methods augment the integrator so that an estimate of the accumulated error is propagated alongside the solution.
-In the approach developed in this project, a general linear method evolves both the numerical solution $y^{[n]}$ and an error estimate
-$\varepsilon^{[n]}$:
+Our general linear method advances a second quantity, $\varepsilon^{[n]}$, alongside the solution. It estimates this global error. Adding it to $y^{[n]}$ gives a corrected solution $\widehat{y}^{[n]}$.
 
 <p class="mathjax-display">\[
 \{y^{[n]},\varepsilon^{[n]}\} = \mathcal{G}_h(\{y^{[n-1]},\varepsilon^{[n-1]}\}), \qquad
@@ -235,34 +188,26 @@ $\varepsilon^{[n]}$:
 \varepsilon_{\mathrm{loc}}^{[n]} = \varepsilon^{[n]} - \varepsilon^{[n-1]}.
 \]</p>
 
-**Advantage.** The estimator targets the quantity of interest (global error) rather than an indirect proxy, which is better suited for long-time
-integration and for detecting when local-error-controlled simulations silently accumulate unacceptable error.
-
-**Limitation.** As with any estimator, accuracy depends on the problem class and method design; global-error-aware adaptivity introduces additional
-parameters and requires careful stability analysis.
+The estimate gives a check on the accumulated error when the exact solution is unavailable. Its accuracy depends on the error propagation model and on the stability of the auxiliary calculation. A tolerance on the estimate alone is not a bound on the true error.
 
 <div class="project-media-card">
-  <h3>Local versus global error behavior</h3>
-  <p class="project-media-card__lead">
-    Local error control can appear successful on short windows while the accumulated global error grows over long horizons.
-    Global error estimation explicitly tracks the accumulated error and can remain informative in long-time simulations.
-  </p>
+  <h3>Local and global error over time</h3>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/time-stepping/local-error-short-time.png' | relative_url }}" alt="Global error over a short time interval under local error control" />
-      <figcaption>Short time: local error control can keep the global error below tolerance.</figcaption>
+      <figcaption>Over the first ten time units, the global error stays near or below the requested local tolerance of 10⁻⁵, with brief excursions above it.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/time-stepping/local-error-long-time.png' | relative_url }}" alt="Global error growth over a long time interval under local error control" />
-      <figcaption>Long time: global error can grow beyond tolerance even when local error is controlled.</figcaption>
+      <figcaption>Over the longer interval, the global error crosses the tolerance even though the local criterion is satisfied.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/time-stepping/global-error-estimate.png' | relative_url }}" alt="Estimated global error compared with exact global error" />
-      <figcaption>Estimated versus exact global error illustrates estimator fidelity.</figcaption>
+      <figcaption>Comparison of the estimated global error with the error computed from a reference solution.</figcaption>
     </figure>
     <figure class="project-media">
-      <img src="{{ '/assets/images/projects/time-stepping/global-error-stability.png' | relative_url }}" alt="Stability diagnostics for global error estimation methods" />
-      <figcaption>Stability diagnostics complement accuracy when designing global-error-aware schemes.</figcaption>
+      <img src="{{ '/assets/images/projects/time-stepping/global-error-stability.png' | relative_url }}" alt="First solution component versus time at four step sizes, compared with the exact solution" />
+      <figcaption>The black curve is the exact first solution component. At the largest step size the numerical solution becomes unstable.</figcaption>
     </figure>
   </div>
 </div>
@@ -276,7 +221,7 @@ parameters and requires careful stability analysis.
 ## Software {#software}
 
 <p class="home-section-intro">
-  Many of the methods above are available in open-source libraries used in production simulations.
+  PETSc TS and DESolve provide implementations for testing these methods on systems of differential equations.
 </p>
 
 <div class="cards cards--software">
@@ -305,11 +250,7 @@ parameters and requires careful stability analysis.
 - U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research (ASCR), the Applied Mathematics Program.
 - U.S. National Science Foundation (on earlier work, prior to 2008)
 
-## References for deeper dive {#references}
-
-<p class="home-section-intro">
-  The references below are selected to match the four method families highlighted on this page.
-</p>
+## References {#references}
 
 <ul class="pub-list">
   {%- assign p = site.data.publications | where: "id", "sandu-2010-optimal-strong-stability-preserving-general-linear-methods" | first -%}

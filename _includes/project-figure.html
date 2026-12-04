@@ -1,0 +1,9 @@
+{%- assign figure_url = include.src | relative_url -%}
+<div class="project-media-standalone{% if include.portrait %} project-media-standalone--portrait{% endif %}">
+  <figure class="project-media">
+    <a class="project-lightbox-link" href="{{ figure_url }}" aria-label="Open full-size figure. {{ include.alt | escape }}">
+      <img src="{{ figure_url }}" alt="{{ include.alt | escape }}" loading="lazy" />
+    </a>
+    <figcaption>{{ include.caption | escape }}</figcaption>
+  </figure>
+</div>

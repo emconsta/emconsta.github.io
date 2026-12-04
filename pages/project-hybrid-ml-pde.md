@@ -1,10 +1,10 @@
 ---
 layout: default
 title: "Hybrid ML-PDE models for AI and SciML"
-description: "Hybrid ML-PDE project overview"
+description: "Learning corrections from fine-grid flow simulations and testing their accuracy and conservation on coarse meshes."
 ---
 
-# Hybrid ML-PDE models (AI and SciML)
+# Learning corrections for coarse-grid flow simulations
 
 <script>
   window.MathJax = {
@@ -21,12 +21,11 @@ description: "Hybrid ML-PDE project overview"
 
 <div class="project-overview">
   <p class="project-overview__lead">
-    This project develops hybrid machine learning and PDE methods that augment coarse-grid finite element, DG, and spectral-element solvers with learnable correction operators.
-    The objective is to preserve the numerical structure of scientific simulations while improving long-horizon accuracy and computational efficiency.
+    A coarse mesh can resolve the large vortices in a flow while missing smaller motions that affect their evolution. We train corrections on fine-grid solutions and apply them inside a coarse-grid solver. We measure the error over many time steps and check whether the corrected solver still conserves mass.
   </p>
   <div class="project-overview__meta">
-    <span class="pill">Thrust: AI &amp; SciML</span>
-    <span class="pill">Scope: Hybrid ML + PDE solvers</span>
+    <span class="pill">Scientific machine learning</span>
+    <span class="pill">Finite element and spectral element methods</span>
     <span class="pill">Participants: Junoh Jung, Shinhoo Kang, Emil M Constantinescu</span>
   </div>
 </div>
@@ -42,110 +41,99 @@ description: "Hybrid ML-PDE project overview"
 
 <div class="cards project-key-grid">
   <article class="card project-key-card">
-    <p class="card__tag">Scientific question</p>
-    <h3 class="card__title">How can coarse PDE solvers learn missing physics?</h3>
-    <p class="card__desc">The project asks how to correct low-order DG and finite element models without discarding the discretization structure that makes them scalable and interpretable.</p>
+    <h3 class="card__title">Source correction</h3>
+    <p class="card__desc">Add a learned rate of change to the equations for density, momentum, or energy. Its integral determines whether it adds or removes a conserved quantity.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Core idea</p>
-    <h3 class="card__title">Use structured learned corrections</h3>
-    <p class="card__desc">We study two correction mechanisms: expressive source-term augmentation for compressible DG models and discretization-consistent weak-form corrections for incompressible finite elements.</p>
+    <h3 class="card__title">Weak-form correction</h3>
+    <p class="card__desc">Let the model adjust terms such as advection and viscosity inside the finite element equations. The discretization limits the changes it can make.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Why it matters</p>
-    <h3 class="card__title">Improve fidelity without abandoning scientific solvers</h3>
-    <p class="card__desc">The goal is not just better short-horizon fit, but more stable long-time rollouts that remain compatible with existing solvers, adjoints, and conservation constraints.</p>
+    <h3 class="card__title">Trajectory error</h3>
+    <p class="card__desc">Advance the corrected solver for several steps and compare its path with the fine-grid simulation. An early error also changes the inputs at later steps.</p>
   </article>
 </div>
 
 ## Motivation {#motivation}
 
-High-fidelity PDE simulations are accurate but expensive. Low-order models are efficient but often miss unresolved dynamics and accumulate rollout error.  
-This project studies learned correction operators trained end-to-end through differentiable simulators, with the goal of improving long-horizon fidelity while preserving the parts of the numerical method that make scientific simulation trustworthy.
+A fine-grid simulation gives a reference against which we can test the coarse model. We project the reference onto the coarse mesh so that both solutions describe the same resolved scales. A correction that fits the next step well may still introduce a small bias on every subsequent step. This is why we train and test the corrected solver over sequences of steps.
 
-## Source term and weak-form correction strategies {#strategies}
+## Two ways to correct the discrete equations {#strategies}
 
-The project explores two ways to inject learnable corrections into PDE solvers. They differ in *where the correction enters* and therefore in the tradeoff between expressivity and numerical consistency.
+We have studied a learned source term for compressible flow and learned coefficients in the finite element equations for incompressible flow. Where the correction enters determines which parts of the numerical method it can change.
 
-### Source-term correction: expressive forcing for compressible Navier-Stokes (DG)
+### A source term for compressible flow
 
-In the discontinuous Galerkin (DG) setting for the **compressible Navier-Stokes equations**, we augment the semi-discrete evolution with a learnable source term:
+For the compressible Navier–Stokes equations, we use a discontinuous Galerkin (DG) discretization. After discretization in space, the equation for the flow variables contains two contributions.
 
 <p class="mathjax-display">\[ \frac{d\mathbf{u}}{dt} = \mathcal{R}(\mathbf{u}) + \mathcal{S}_{\theta}(\mathbf{u}) \]</p>
 
-Here $\mathbf{u}$ is a state vector of conservative variables (e.g., density, momentum, total energy), $\mathcal{R}(\mathbf{u})$ is the DG discretization of the PDE operator, and $\mathcal{S}_{\theta}(\mathbf{u})$ is a neural source term trained from data (typically from filtered/projected high-fidelity trajectories).
+Here $\mathbf{u}$ contains density, momentum, and total energy. The DG operator $\mathcal{R}$ gives their rates of change. We train the neural source $\mathcal{S}_{\theta}$ on filtered or projected fine-grid trajectories to account for effects missing from the coarse operator.
 
-**Advantage (expressivity).** A source term can represent a wide class of unresolved effects because it is not restricted to a specific discretization component. This is useful when the missing physics acts like an effective closure/parameterization.
+A source term can represent several unresolved effects, but it can also create or remove mass. A positive integral of the learned density source adds mass to an element independently of the mass flux through its faces. We tested a construction that sets the constant coefficient of the density source to zero in a modal basis, so the correction contributes no net mass to the element.
 
-**Limitation (consistency).** A naive additive source can violate discrete invariants. In particular, if the density source has nonzero mean on elements, it can act as an artificial sink/source of mass, and long-horizon rollouts may destabilize.
-To improve stability, we also study **mass-conserving source constructions** that enforce an elementwise zero-mean constraint (e.g., zeroing the constant modal coefficient of the density source so that the density source integrates to zero on each element).
+### Correcting the weak form for incompressible flow
 
-### Weak-form correction: discretization-consistent operator modifications for incompressible Navier-Stokes (finite elements)
-
-For the **incompressible Navier-Stokes equations** in a finite element framework, we use a different mechanism: rather than adding a pointwise forcing term, we modify the *variational form* (i.e., the discrete operator itself). A representative baseline weak form is:
+In a finite element method, the weak form expresses momentum balance and incompressibility through integrals against test functions. We can learn coefficients in those integrals. For comparison, the uncorrected equations have the form
 
 <p class="mathjax-display">\[ \left(\partial_t \mathbf{u}_h, \mathbf{v}_h\right) + \nu \left(\nabla \mathbf{u}_h, \nabla \mathbf{v}_h\right) + c_{\mathrm{skew}}\left(\mathbf{u}_{\mathrm{adv}};\mathbf{u}_h,\mathbf{v}_h\right) - \left(p_h,\nabla\cdot \mathbf{v}_h\right) + \left(q_h,\nabla\cdot \mathbf{u}_h\right) = 0 \]</p>
 
-and a weak-form-corrected variant augments existing terms through learned coefficient fields, e.g.:
+and, with the optional pressure regularization set to zero, the corrected equations take the form
 
 <p class="mathjax-display">\[ \left(\partial_t \mathbf{u}_h, \mathbf{v}_h\right) + \left((\nu + \nu_t)\nabla \mathbf{u}_h, \nabla \mathbf{v}_h\right) + \left(1 + c_{\mathrm{adv}}\right)c_{\mathrm{skew}}\left(\mathbf{u}_{\mathrm{adv}};\mathbf{u}_h,\mathbf{v}_h\right) + \left(\gamma\,\nabla\cdot \mathbf{u}_h, \nabla\cdot \mathbf{v}_h\right) - \left(p_h,\nabla\cdot \mathbf{v}_h\right) + \left(q_h,\nabla\cdot \mathbf{u}_h\right) = 0 \]</p>
 
-The fields $c_{\mathrm{adv}}(u_h)$, $\nu_t(u_h)$, and $\gamma(u_h)$ are predicted from the coarse solution (often elementwise with neighborhood context) and are bounded to maintain stability/interpretability (e.g., $\nu_t \ge 0$, $\gamma \ge 0$, and moderate advection scaling).
+From the coarse velocity and its neighbors, the model predicts a change in advection $c_{\mathrm{adv}}$, additional viscosity $\nu_t$, and a penalty $\gamma$ on velocity divergence. We bound the advection adjustment and require $\nu_t$ and $\gamma$ to be nonnegative. These choices restrict the kinds of error the model can correct, but preserve the local coupling and sparsity of the finite element equations.
 
-**Advantage (consistency).** Because the correction is applied through the same assembled bilinear forms, this approach preserves sparsity/locality, tends to remain compatible with existing linear/nonlinear solvers and preconditioners, and supports adjoint-consistent differentiation.
-
-**Limitation (expressivity).** Weak-form corrections are intentionally structured: you choose which terms to correct and how. This can reduce the hypothesis space, but can also improve conditioning and long-horizon robustness by preventing the correction from "fighting" the discretization.
-
-In benchmark studies, this structure can translate into better optimization behavior (lower training loss) and improved long-horizon accuracy compared with unconstrained strong-form corrections.
+In the incompressible-flow benchmarks, the weak-form corrections gave lower training loss and better long-time accuracy than the strong-form corrections tested. The discrete adjoint differentiates the same equations that the solver advances.
 
 <div class="project-media-standalone">
   <figure class="project-media">
     <img src="{{ '/assets/images/projects/sciml-hybrid/weakform-schematic.png' | relative_url }}" alt="Element-based neighborhood model schematic for weak-form corrections" />
-    <figcaption>Weak-form corrections can be parameterized elementwise with neighborhood context (schematic from project materials).</figcaption>
+    <figcaption>Each element uses information from neighboring elements to estimate its correction coefficients.</figcaption>
   </figure>
 </div>
 
 ## Training and differentiation {#training}
 
-Across both correction mechanisms, training typically minimizes rollout mismatch to projected/filter-aligned high-fidelity trajectories:
+At each training step we compare the corrected velocity with the fine-grid reference projected onto the coarse mesh. Summing over $m$ steps gives the objective
 
 <p class="mathjax-display">\[ J(\theta) = \sum_{j=0}^{m-1} \left\lVert \tilde{\mathbf{u}}^{j+1}(\theta) - \mathcal{P}\mathbf{u}_H^{j+1} \right\rVert_2^2 \]</p>
 
-with gradients computed by differentiating through the time integrator (e.g., neural ODE / adjoint methods for DG+source models, and discrete adjoints plus backpropagation for weak-form finite element models).
+where $\mathcal{P}$ denotes the projection. For the DG model we differentiate the time evolution with respect to the source parameters. For the weak-form model we combine the discrete adjoint of the finite element solve with backpropagation through the network.
 
-A recent extension moves this idea into production-scale spectral-element simulation with [NekRS](https://nekrsdoc.readthedocs.io/en/latest/). In that setting, a local element stencil correction is embedded directly in the solver and trained in situ through short autoregressive rollouts initialized from projected restart states. The AIAA 2026 study demonstrates this solver-integrated workflow on [Aurora](https://www.alcf.anl.gov/aurora) for three-dimensional Taylor-Green vortex and backward-facing-step configurations, establishing a baseline for stable coarse-grid correction in large-scale incompressible flow simulations.
+In the spectral element study, we trained a correction inside NekRS on Aurora. Starting from a projected restart state, the solver advances several steps, using the corrected velocity as input to the next step. Training uses a surrogate gradient to approximate the derivative through the NekRS time steps. We demonstrated stable integrations for the three-dimensional Taylor–Green vortex and the backward-facing step. These runs establish that training and time integration can share a large-scale solver. The speedup at a prescribed accuracy remains to be measured. [NekRS](https://nekrsdoc.readthedocs.io/en/latest/) · [Aurora](https://www.alcf.anl.gov/aurora)
 
-Complementary work on physics-informed B-splines provides continuous, differentiable approximations of flow data rather than another solver correction. The framework uses compactly supported spline bases with exact derivatives and physics-informed residuals, which makes it useful for reconstructing, analyzing, and visualizing flow fields in a form that remains compatible with downstream PDE-based diagnostics.
+A related B-spline study addresses how to reconstruct a continuous flow field from sampled data. Compactly supported splines give local approximations with analytic derivatives. We use those derivatives to evaluate the residual of the governing equations and to analyze or visualize the reconstructed field.
 
-In periodic flow past a cylinder, a small error in vortex-shedding frequency accumulates over many cycles. The SciTech study uses a brief high-order simulation to estimate that frequency and guide corrections to the low-order solver. A language model proposes settings that are evaluated against flow diagnostics during the run.
+In periodic flow past a cylinder, a small error in vortex-shedding frequency accumulates over many cycles. The SciTech study uses a brief high-order simulation to estimate that frequency and guide corrections to the low-order solver. Between runs, a language model uses flow diagnostics to propose settings. Fixed rules apply the corrections during each simulation.
 
 ## Representative results {#results}
 
 <div class="project-media-card">
-  <h3>Compressible Navier-Stokes (DG): Q-criterion and conservation</h3>
+  <h3>Vortex structure and mass conservation</h3>
   <p class="project-media-card__lead">
-    Q-criterion is a standard diagnostic for coherent vortical structures. The examples below illustrate how (i) hybrid corrections can improve coarse-resolution vortical structure and (ii) conservation awareness can matter for long-horizon stability.
+    The Q-criterion identifies regions where rotation exceeds strain. The images compare the same flow at Reynolds number 400. The videos show the effect of constraining the density source.
   </p>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/sciml-hybrid/re400-qv-ul.png' | relative_url }}" alt="Q-criterion visualization: low-order DG at Re=400" />
-      <figcaption>3D Taylor-Green vortex: Q-criterion, low-order DG (Re=400).</figcaption>
+      <figcaption>Vortex structures in the low-order DG solution of the three-dimensional Taylor–Green problem.</figcaption>
     </figure>
     <figure class="project-media">
-      <img src="{{ '/assets/images/projects/sciml-hybrid/re400-qv-uh.png' | relative_url }}" alt="Q-criterion visualization: augmented or higher-fidelity field at Re=400" />
-      <figcaption>3D Taylor-Green vortex: Q-criterion, augmented / higher-fidelity field (Re=400).</figcaption>
+      <img src="{{ '/assets/images/projects/sciml-hybrid/re400-qv-uh.png' | relative_url }}" alt="Q-criterion for the DG solution with a learned source at Reynolds number 400" />
+      <figcaption>The DG solution with the learned source term, shown using the same Q-criterion.</figcaption>
     </figure>
     <figure class="project-media">
       <video controls muted preload="metadata">
         <source src="{{ '/assets/videos/projects/sciml-hybrid/blowup.mp4' | relative_url }}" type="video/mp4" />
       </video>
-      <figcaption>Naive (nonconservative) augmentation can destabilize rollouts.</figcaption>
+      <figcaption>The solution becomes unstable with an unconstrained density source in this test.</figcaption>
     </figure>
     <figure class="project-media">
       <video controls muted preload="metadata">
         <source src="{{ '/assets/videos/projects/sciml-hybrid/stable.mp4' | relative_url }}" type="video/mp4" />
       </video>
-      <figcaption>Conservation-aware (mass-conserving) augmentation improves stability.</figcaption>
+      <figcaption>The calculation remains stable over the interval shown when the source conserves mass within each element.</figcaption>
     </figure>
   </div>
 </div>
@@ -159,11 +147,11 @@ In periodic flow past a cylinder, a small error in vortex-shedding frequency acc
 ## Funding {#funding}
 
 - U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research (ASCR) and the Scientific Discovery through Advanced Computing (SciDAC) FASTMath Institute program ([FASTMath](https://sites.google.com/lbl.gov/scidacfastmathinstitute/home))
-- U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research (ASCR), the Applied Mathematics Program through the Competitive Portfolios Project on Energy Efficient Computing: A Holistic Methodology
+- {{ site.data.funding.pioneer }}.
 - U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research (ASCR) and the Scientific Discovery through Advanced Computing (SciDAC) ASCR-BER partnership program
 - Argonne Leadership Computing Facility (ALCF) Postdoctoral Fellowship
 
-## References for deeper dive {#references}
+## References {#references}
 
 1. Junoh Jung, Emil M Constantinescu, Riccardo Balin, and Bethany Lusch. *A hybrid physics-machine-learning framework for enhancing coarse-grid spectral element simulations for large-scale computing*. AIAA AVIATION 2026 Forum, San Diego, CA, June 8–12, 2026. [DOI](https://doi.org/10.2514/6.2026-4474) [PDF](https://arc.aiaa.org/doi/pdf/10.2514/6.2026-4474)
 2. Junoh Jung, David Lenz, Emil M Constantinescu, and Tom Peterka. *A physics-informed B-spline framework for continuous approximation of flow data*. Computer Methods in Applied Mechanics and Engineering, Vol. 463(B), Pages 119436, 2027. [DOI](https://doi.org/10.1016/j.cma.2026.119436) [arXiv](https://arxiv.org/abs/2606.10335) [PDF](https://arxiv.org/pdf/2606.10335.pdf)

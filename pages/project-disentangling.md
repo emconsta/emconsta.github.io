@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Project: Disentangled latent spaces"
-description: "Disentangled latent spaces project overview"
+description: "Generative models that separate variation associated with measured physical properties from residual variation in images and inferred fields."
 ---
 
 # Disentangled latent spaces (AI and SciML)
@@ -21,13 +21,11 @@ description: "Disentangled latent spaces project overview"
 
 <div class="project-overview">
   <p class="project-overview__lead">
-    This project develops interpretable generative models whose latent coordinates align with known physical drivers while preserving residual variability needed for realistic scientific data.
-    The same latent-space design appears in three successive developments: Aux-VAE for representation learning, DL-CFM for higher-fidelity scientific generation, and disentangled deep priors for Bayesian inverse problems.
+    Two simulated dark-matter halos can have the same mass and concentration and still look different. We develop generative models in which a few internal coordinates track measured quantities such as mass. Other coordinates describe the variation that remains. We use this separation to study halo structure and to estimate unknown source fields from observations.
   </p>
   <div class="project-overview__meta">
-    <span class="pill">Thrust: AI &amp; SciML</span>
-    <span class="pill">Core idea: Guided and residual latent blocks</span>
-    <span class="pill">Applications: Scientific generative modeling, cosmology, inverse problems</span>
+    <span class="pill">Generative modeling</span>
+    <span class="pill">Cosmology and Bayesian inverse problems</span>
   </div>
 </div>
 
@@ -43,34 +41,28 @@ description: "Disentangled latent spaces project overview"
 
 <div class="cards project-key-grid">
   <article class="card project-key-card">
-    <p class="card__tag">Scientific question</p>
-    <h3 class="card__title">Can latent spaces reflect named physical factors?</h3>
-    <p class="card__desc">Scientific datasets often come with some meaningful covariates, but not a complete factorization of all variability. The challenge is to align what is known without destroying generative flexibility.</p>
+    <h3 class="card__title">Aux-VAE</h3>
+    <p class="card__desc">Use known physical variables during training to give selected coordinates of a variational autoencoder a measurable interpretation.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Core idea</p>
-    <h3 class="card__title">Split the latent space into guided and residual coordinates</h3>
-    <p class="card__desc">A small latent block is softly tethered to auxiliary variables, while the remaining coordinates capture unresolved or unknown structure. This gives controllability without requiring full supervision.</p>
+    <h3 class="card__title">DL-CFM</h3>
+    <p class="card__desc">Hold the guided coordinates fixed and sample the remaining coordinates to study how much halo morphology varies at a given mass and concentration.</p>
   </article>
   <article class="card project-key-card">
-    <p class="card__tag">Chronological thread</p>
-    <h3 class="card__title">One design pattern, three increasingly ambitious uses</h3>
-    <p class="card__desc">The project begins with disentangled representation learning, extends the same structure to higher-fidelity flow-based generation, and finally turns it into a prior for inverse problems.</p>
+    <h3 class="card__title">Deep priors</h3>
+    <p class="card__desc">Use measurements of a system’s response to estimate which of the fields a generator can produce are compatible with the data.</p>
   </article>
 </div>
 
 ## Motivation {#motivation}
 
-Many scientific datasets contain a mix of known and unknown sources of variation.
-Some physical quantities are measured or inferred and should have an interpretable role in the representation, while other mechanisms remain unmodeled or only partially understood.
-Standard deep generative models often compress these effects into entangled latent coordinates, which makes sensitivity analysis, controlled generation, and posterior interpretation harder than necessary.
+A generative model represents each image by a smaller set of numbers, its *latent coordinates*. An ordinary autoencoder can reconstruct an image accurately even if changes to mass, concentration, and shape are mixed across many coordinates. That makes it difficult to vary one known physical property while holding the others fixed.
 
-This project studies a simple but powerful alternative: guide part of the latent space with auxiliary variables and reserve the rest for residual variability.
-That structure is useful not only for better representation learning, but also for anomaly discovery, interpretable scientific generation, and uncertainty-aware inverse problems.
+During training, our models use auxiliary measurements to guide a subset of coordinates. For example, we can generate several halo maps at fixed values of the guided coordinates and examine which differences in shape remain.
 
-## Basic idea: disentangled latent spaces {#idea}
+## Guided and residual coordinates {#idea}
 
-Across the three developments, the common latent parameterization is
+A simple form of the generative model is
 
 <p class="mathjax-display">\[
 z = \bigl(z_{\mathrm{aux}}, z_{\mathrm{rec}}\bigr),
@@ -82,93 +74,63 @@ z_{\mathrm{rec}} \sim \mathcal{N}(0, I),
 x = G_{\theta}(z_{\mathrm{aux}}, z_{\mathrm{rec}}).
 \]</p>
 
-Here $u$ denotes auxiliary variables with direct scientific meaning.
-The guided block $z_{\mathrm{aux}}$ is encouraged to align with those variables, while the residual block $z_{\mathrm{rec}}$ captures remaining variation that should not be forced into a named coordinate.
-In practical terms, this makes the latent space more useful for controlled traversals, response studies, outlier detection, and Bayesian posterior summaries.
+Here $u$ contains the measured auxiliary variables. The conditional prior encourages $z_{\mathrm{aux}}$ to track $u$, with $\tau$ setting the tolerance. The generator $G_\theta$ uses this block and the residual coordinates $z_{\mathrm{rec}}$ to produce a field or image $x$. A strong association between a coordinate and a measured quantity can be tested on held-out examples. By itself it does not establish that the quantity causes the image feature.
 
-A related theoretical thread studies compositional learning directly in function space.
-That work asks when a model can exploit nested or compositional structure efficiently, and when kernelized infinite-width descriptions such as the neural tangent kernel miss useful structure.
-It provides context for why the project emphasizes representations with explicit, interpretable organization rather than treating the learned map as a purely opaque function approximator.
+A related study examines when a neural network can efficiently represent a function built by repeated composition. The comparison with neural tangent kernel regression concerns sample requirements. We discuss that result on the [Agentic AI and Learning page]({{ '/pages/project-agentic-ai-learning' | relative_url }}).
 
-<div class="project-callout">
-  <h3>What disentanglement means in this project</h3>
-  <p><strong>Interpretability:</strong> changing one guided coordinate should correspond to one physical effect rather than a mixture of unrelated changes.</p>
-  <p><strong>Flexibility:</strong> the residual block should still absorb unresolved structure, so the model does not become brittle or over-constrained.</p>
-  <p><strong>Transferability:</strong> the same split should remain useful when moving from representation learning to flow-based generation and then to inverse problems.</p>
-</div>
+## Aux-VAE and the interpretation of learned coordinates {#auxvae}
 
-## Development 1: Aux-VAE {#auxvae}
+Aux-VAE introduces the split in a variational autoencoder. The encoder estimates latent coordinates from the input, and the decoder reconstructs the input from those coordinates. During training, a conditional prior and penalties for misalignment and unwanted correlations tie the first coordinates to specified variables. The remaining coordinates can carry information needed for reconstruction.
 
-The first step is <strong>Aux-VAE</strong>, which introduces the guided/residual split inside a variational autoencoder.
-The model uses a conditional prior together with lightweight alignment and decorrelation penalties so that the first latent coordinates track the chosen auxiliary variables, while the remaining coordinates preserve reconstruction quality by representing unmodeled variability.
-
-This matters because it keeps the architecture close to a standard VAE while making the latent space scientifically actionable.
-Instead of only asking whether the model reconstructs well, Aux-VAE asks whether the representation can be traversed and interpreted in terms of known generative factors.
-In the scientific-image experiments, this leads to clearer correspondence between selected latent coordinates and physically meaningful inputs.
+We evaluate reconstruction and alignment separately. In the scientific-image experiments, we vary one coordinate at a time to see what changes in the generated image, then compare that coordinate with the known input across examples.
 
 <div class="project-media-card">
-  <h3>Aux-VAE: interpretable traversal and factor alignment</h3>
-  <p class="project-media-card__lead">
-    The first figure shows that changing selected latent coordinates produces structured changes in the generated images. The second shows the intended one-to-one relationship between auxiliary variables and the first latent coordinates.
-  </p>
+  <h3>Changing one coordinate at a time</h3>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/auxvae-latent-traversal.png' | relative_url }}" alt="Latent traversal for Aux-VAE on the scientific image dataset" />
-      <figcaption>Aux-VAE latent traversals across several experimental cases. The guided block adapts to the auxiliary variables, while the residual block preserves the remaining reconstruction degrees of freedom.</figcaption>
+      <figcaption>Generated images as individual coordinates vary. Within each sequence, the other coordinates are held fixed.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/auxvae-z-vs-u.png' | relative_url }}" alt="Scatter plots between auxiliary variables and learned Aux-VAE latent coordinates" />
-      <figcaption>Scatter plots between auxiliary variables and learned latent coordinates. The goal is not full factorization of all variability, but a clean alignment of the selected coordinates with the known generating factors.</figcaption>
+      <figcaption>Scatter plots of auxiliary variables against learned coordinates. The spread shows how closely a coordinate tracks its intended variable across examples.</figcaption>
     </figure>
   </div>
 </div>
 
-## Development 2: DL-CFM {#dlcfm}
+## DL-CFM and the structure of dark-matter halos {#dlcfm}
 
-The second step, <strong>Disentangled Latent Conditional Flow Matching (DL-CFM)</strong>, keeps the same latent-space idea but replaces the VAE-style generator with a more expressive flow-matching model.
-This addresses an important limitation of plain VAEs in scientific imaging: they can learn interpretable embeddings, but often smooth out fine structure and under-represent realistic sample variability.
+Variational autoencoders can smooth fine spatial structure. In disentangled latent conditional flow matching (DL-CFM), we retain the guided and residual coordinates and train a flow model to generate the images.
 
-In the dark-matter halo application, the guided variables are halo mass and concentration derived from thermal Sunyaev-Zel'dovich maps.
-The first two latent coordinates are softly aligned with those quantities, while the residual coordinates capture remaining morphology.
-That makes the latent space useful for both controlled generation and diagnostics: one can move along physically meaningful axes while also probing residual-latent tails to surface unusual halo structure and candidate outliers.
+Our application uses simulated thermal Sunyaev–Zel'dovich maps, which trace electron pressure integrated along the line of sight. The halo mass and concentration come from the simulation and serve as training labels. We guide two coordinates with those values. Sampling unusual values of the residual coordinates then lets us examine morphologies that are uncommon even among halos of similar mass and concentration. Such a map is a candidate for inspection. Its appearance alone does not distinguish a disturbed system from an artifact.
 
 <div class="project-media-card">
-  <h3>DL-CFM: physical control with higher-fidelity generation</h3>
-  <p class="project-media-card__lead">
-    These figures illustrate the two roles of the latent split in DL-CFM: the guided coordinates track halo mass and concentration, while the residual coordinates expose structural variability beyond those named factors.
-  </p>
+  <h3>Halo properties and residual variation</h3>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/dlcfm-latent-u-scatter.png' | relative_url }}" alt="Guided DL-CFM latent coordinates aligned with halo mass and concentration" />
-      <figcaption>Alignment of guided latents with halo mass and concentration in DL-CFM. The goal is an interpretable low-dimensional control space, not just a compressed code.</figcaption>
+      <figcaption>The two guided coordinates are compared with the simulated halo mass and concentration.</figcaption>
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/dlcfm-outlier-tail.png' | relative_url }}" alt="Dark matter halo samples from residual-latent tails in DL-CFM" />
-      <figcaption>Samples generated from the tail of the reconstruction-focused latent block with the guided coordinates held fixed. This helps isolate unusual morphology and supports anomaly-style diagnostics.</figcaption>
+      <figcaption>Samples from the tail of the residual distribution with both guided coordinates held fixed. Differences among the maps show the range of shapes generated at those settings.</figcaption>
     </figure>
   </div>
 </div>
 
-## Development 3: Disentangled deep priors for inverse problems {#deep-priors}
+## Deep priors for inverse problems {#deep-priors}
 
-The third development takes the same latent decomposition and uses it as a <strong>structured prior for Bayesian inverse problems</strong>.
-Here the point is no longer only generation or traversal: the guided coordinates become named uncertain parameters, while the residual block carries unresolved field variability.
-This turns disentanglement into a prior-design principle for inference.
+For an inverse problem we observe a system's response and want to infer the field that produced it. We use the trained generator as a prior over possible fields. The observations update both the named physical parameters and the residual coordinates. Coordinates that are independent under the prior may become correlated after conditioning on the same observations.
 
-In elliptic PDE inverse problems, the resulting prior supports latent-space MAP estimation and MCMC sampling while keeping posterior summaries interpretable.
-Instead of a purely black-box generative prior, the posterior can be read in two layers: uncertainty in the physically meaningful auxiliary variables and uncertainty in the residual latent field.
-That is useful when the goal is not merely to fit observations, but to recover a scientifically meaningful uncertainty decomposition.
+In the elliptic heat-equation example, we estimate an unknown heat source from temperature observations over part of the domain. We compute a maximum a posteriori estimate in latent space and use Markov chain Monte Carlo to sample other plausible sources. The posterior mean gives a reconstruction. Its pointwise standard deviation measures how much the estimated source can vary given the data and the assumed prior. If the generator cannot represent the true source, a narrow posterior can still give a poor reconstruction.
 
 <div class="project-callout">
   <h3>Software</h3>
-  <p><strong><a href="https://github.com/emconsta/DeepGenPrior">DeepGenPrior</a></strong> provides the software implementation associated with the disentangled deep-priors work. Emil Constantinescu is listed here as lead developer for the package.</p>
+  <p>Emil Constantinescu is the lead developer of the software used for the inverse-problem experiments. <a href="https://github.com/emconsta/DeepGenPrior">DeepGenPrior</a></p>
 </div>
 
 <div class="project-media-card">
-  <h3>Deep priors: interpretable posteriors for inverse problems</h3>
-  <p class="project-media-card__lead">
-    Representative source-identification results from an elliptic PDE inverse problem. The guided coordinates parameterize the dominant source characteristics, while the residual latent block captures remaining uncertainty in the reconstructed field.
-  </p>
+  <h3>Reconstructing an unknown source</h3>
   <div class="project-media-grid project-media-grid--tight">
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/deep-prior-source-true.png' | relative_url }}" alt="Ground-truth source field for the inverse-problem example" />
@@ -184,7 +146,7 @@ That is useful when the goal is not merely to fit observations, but to recover a
     </figure>
     <figure class="project-media">
       <img src="{{ '/assets/images/projects/disentangling/deep-prior-source-data-fit.png' | relative_url }}" alt="Observed-versus-predicted data fit for the disentangled deep prior" />
-      <figcaption>Observed-versus-predicted data fit. The latent prior is designed to preserve interpretability without sacrificing the ability to match measurements.</figcaption>
+      <figcaption>Predictions from the inferred source compared with the observations used in the fit.</figcaption>
     </figure>
   </div>
 </div>
@@ -195,7 +157,7 @@ That is useful when the goal is not merely to fit observations, but to recover a
 - [AI and scientific machine learning]({{ '/pages/sciml' | relative_url }})
 - [Uncertainty quantification & data assimilation]({{ '/pages/data-assimilation' | relative_url }})
 
-## References for deeper dive {#references}
+## References {#references}
 
 <ul class="pub-list">
   {%- assign p = site.data.publications | where: "id", "ganguli-2025-enhancing-interpretability-in-generative-modeling-statistically" | first -%}

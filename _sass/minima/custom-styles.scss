@@ -663,6 +663,10 @@ body {
   margin: 12px auto $spacing-unit * 0.75;
 }
 
+.project-media-standalone--portrait {
+  max-width: 540px;
+}
+
 .project-media {
   margin: 0;
   padding: 10px;
