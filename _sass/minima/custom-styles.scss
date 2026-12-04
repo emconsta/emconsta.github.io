@@ -445,7 +445,8 @@ body {
 }
 
 .cards--research,
-.cards--projects {
+.cards--projects,
+.home-section--software .cards--software {
   grid-auto-rows: 1fr;
   align-items: stretch;
 }
